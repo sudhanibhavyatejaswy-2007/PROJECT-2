@@ -1,0 +1,123 @@
+#include <iostream>
+#include <vector>
+#include <string>
+using namespace std;
+
+// Student class
+class Student {
+public:
+    string name;
+    int roll;
+    float marks;
+
+    // Function to input student details
+    void input() {
+        cout << "Enter student name: ";
+        cin >> name;
+        cout << "Enter roll number: ";
+        cin >> roll;
+        cout << "Enter marks: ";
+        cin >> marks;
+    }
+
+    // Function to display student details
+    void display() {
+        cout << "Name: " << name << ", Roll: " << roll << ", Marks: " << marks << endl;
+    }
+};
+
+// Student Management System
+class StudentManagementSystem {
+    vector<Student> students; // store all students
+
+public:
+    // Add a student
+    void addStudent() {
+        Student s;
+        s.input();
+        students.push_back(s);
+        cout << "Student added successfully!\n";
+    }
+
+    // Display all students
+    void displayStudents() {
+        if(students.empty()) {
+            cout << "No students to display!\n";
+            return;
+        }
+        cout << "Student List:\n";
+        for(auto &s : students)
+            s.display();
+    }
+
+    // Search student by roll number
+    void searchStudent() {
+        if(students.empty()) {
+            cout << "No students to search!\n";
+            return;
+        }
+        int r;
+        cout << "Enter roll number to search: ";
+        cin >> r;
+        bool found = false;
+        for(auto &s : students) {
+            if(s.roll == r) {
+                s.display();
+                found = true;
+                break;
+            }
+        }
+        if(!found)
+            cout << "Student not found!\n";
+    }
+
+    // Delete student by roll number
+    void deleteStudent() {
+        if(students.empty()) {
+            cout << "No students to delete!\n";
+            return;
+        }
+        int r;
+        cout << "Enter roll number to delete: ";
+        cin >> r;
+        bool found = false;
+        for(auto it = students.begin(); it != students.end(); ++it) {
+            if(it->roll == r) {
+                students.erase(it);
+                cout << "Student deleted successfully!\n";
+                found = true;
+                break;
+            }
+        }
+        if(!found)
+            cout << "Student not found!\n";
+    }
+};
+
+// Main function
+int main() {
+    StudentManagementSystem sms;
+    int choice;
+
+    do {
+        cout << "\n=== Student Management System ===\n";
+        cout << "1. Add Student\n";
+        cout << "2. Display Students\n";
+        cout << "3. Search Student\n";
+        cout << "4. Delete Student\n";
+        cout << "5. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch(choice) {
+            case 1: sms.addStudent(); break;
+            case 2: sms.displayStudents(); break;
+            case 3: sms.searchStudent(); break;
+            case 4: sms.deleteStudent(); break;
+            case 5: cout << "Exiting program...\n"; break;
+            default: cout << "Invalid choice! Try again.\n";
+        }
+    } while(choice != 5);
+
+    return 0;
+}
